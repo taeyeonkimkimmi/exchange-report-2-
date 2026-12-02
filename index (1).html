@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FCCVEDL1N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FCCVEDL1N9');
+</script>
+<title>교환 나침반</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: 한 장짜리 안내 사이트. 상단 소개 → 탐색(프로그램·권역·주거 필터 + 학교 카드) → 주거 비교 → 프로그램 비교 → 성과지표와 설문. */
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --surface-2:#e8eef2; --ink:#10202e; --ink-2:#4a5b6a; --line:#d3dce3;
+  --accent:#0b4f6c; --accent-ink:#ffffff;
+  --asia:#c0492f; --us:#2a5fc4; --eu:#2a8564;
+  --good:#2a8564; --warn:#a96a12;
+  --h1:#0b4f6c; --h2:#3a87a8; --h3:#8dbdd2; --h4:#c6dde8;
+  --display:'Space Grotesk','Noto Sans KR',system-ui,sans-serif;
+  --body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1620; --surface:#15212c; --surface-2:#1c2b38; --ink:#e8eef3; --ink-2:#9fb0be; --line:#2a3a48;
+    --accent:#6cc3e6; --accent-ink:#06202c;
+    --asia:#ee8a72; --us:#86a9f2; --eu:#5fc49c;
+    --good:#5fc49c; --warn:#e0a850;
+    --h1:#6cc3e6; --h2:#4a95b5; --h3:#2f6a85; --h4:#22485a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1620; --surface:#15212c; --surface-2:#1c2b38; --ink:#e8eef3; --ink-2:#9fb0be; --line:#2a3a48;
+  --accent:#6cc3e6; --accent-ink:#06202c;
+  --asia:#ee8a72; --us:#86a9f2; --eu:#5fc49c;
+  --good:#5fc49c; --warn:#e0a850;
+  --h1:#6cc3e6; --h2:#4a95b5; --h3:#2f6a85; --h4:#22485a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.65;
+  padding-block:0 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:18px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.01em}
+.brand span{color:var(--accent)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem}
+.nav a{color:var(--ink-2);text-decoration:none;padding:4px 0}
+.nav a:hover{color:var(--ink)}
+
+/* sample notice */
+.notice{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:.85rem;color:var(--ink-2)}
+.notice b{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:36px 28px;align-items:end}
+.hero h1{font-size:clamp(1.65rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.01em}
+.hero p.lead{margin-top:14px;color:var(--ink-2);max-width:46ch}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 12px}
+.stat .v{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1.1}
+.stat .l{font-size:.78rem;color:var(--ink-2);margin-top:6px}
+
+/* sections */
+section{padding-block:30px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
+.sec-head h2{font-size:1.4rem;font-weight:700}
+.sec-head p{color:var(--ink-2);font-size:.9rem;max-width:60ch}
+
+/* controls */
+.controls{display:grid;gap:14px;margin-bottom:18px}
+.ctl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ctl-label{font-size:.78rem;font-weight:500;color:var(--ink-2);letter-spacing:.04em;min-width:64px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;max-width:100%}
+.seg button{border:0;background:transparent;border-radius:7px;padding:8px 16px;font-weight:500;color:var(--ink-2)}
+.seg button small{font-weight:400;opacity:.8;margin-left:4px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.result-line{font-size:.9rem;color:var(--ink-2);margin-bottom:14px}
+.result-line b{color:var(--ink)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;color:var(--ink-2)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--rc)}
+.rating{font-size:.85rem;color:var(--ink-2)}
+.rating b{color:var(--ink);font-family:var(--display)}
+.card h3{font-size:1.1rem}
+.place{color:var(--ink-2);font-size:.85rem;margin-top:-6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:0}
+.facts div{min-width:0}
+.facts dt{font-size:.72rem;color:var(--ink-2)}
+.facts dd{margin:0;font-weight:500;font-size:.9rem}
+.facts dd.big{font-family:var(--display);font-size:1.3rem;font-weight:700}
+.facts dd.big small{font-family:var(--body);font-size:.75rem;font-weight:400;color:var(--ink-2);margin-left:2px}
+.hbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surface-2);gap:2px}
+.hbar span{display:block;height:100%}
+.hlegend{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.76rem;color:var(--ink-2);margin-top:6px}
+.hlegend em{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.hlegend em i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.76rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--ink-2)}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:.85rem;font-weight:500;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}
+details[open] summary::after{content:" −"}
+.detail-body{display:grid;gap:10px;margin-top:10px;font-size:.86rem}
+.detail-body h4{margin:0 0 2px;font-size:.74rem;font-weight:500;color:var(--ink-2);letter-spacing:.04em}
+.detail-body ul{margin:0;padding-left:18px}
+.rent-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+.rent-list span{display:flex;justify-content:space-between;gap:8px}
+.rent-list b{font-family:var(--display);font-variant-numeric:tabular-nums}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--ink-2)}
+
+/* two-column blocks */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.panel h3{font-size:1.05rem;margin-bottom:4px}
+.panel .sub{color:var(--ink-2);font-size:.84rem;margin-bottom:16px}
+.hrow{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;gap:10px;align-items:center;padding-block:7px}
+.hrow .nm{font-size:.88rem}
+.track{height:14px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.track span{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.hrow .val{font-family:var(--display);font-variant-numeric:tabular-nums;text-align:right;font-size:.9rem;font-weight:500}
+.hrow.share .track span{background:var(--h2)}
+.insight{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;font-size:.86rem}
+
+/* program compare */
+.scroll-x{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.88rem}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.8rem;color:var(--ink-2);font-weight:500;letter-spacing:.03em}
+tbody th{font-weight:500;color:var(--ink-2);width:22%}
+td.on,th.on{background:var(--surface-2)}
+thead th.on{color:var(--ink);font-weight:700}
+
+/* metrics */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.kpi .l{font-size:.8rem;color:var(--ink-2)}
+.kpi .v{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-family:var(--body);font-size:.85rem;font-weight:400;color:var(--ink-2);margin-left:4px}
+.meter{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:10px}
+.meter span{display:block;height:100%;background:var(--good)}
+.kpi .t{font-size:.78rem;color:var(--ink-2);margin-top:6px}
+.weeks{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:6px}
+.weeks div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.weeks .bar{width:100%;background:var(--h2);border-radius:4px 4px 0 0;min-height:2px}
+.weeks div:last-child .bar{background:var(--accent)}
+.weeks small{font-size:.68rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dist{display:grid;gap:6px;margin-top:6px}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:.84rem}
+.drow .val{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sub-h{font-size:.8rem;font-weight:500;color:var(--ink-2);margin:18px 0 4px}
+
+/* survey */
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+legend{font-size:.88rem;font-weight:500;margin-bottom:8px;padding:0}
+.scale{display:flex;gap:8px;flex-wrap:wrap}
+.scale label,.opts label{position:relative}
+.scale input,.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.scale span,.opts span{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-size:.88rem}
+.scale span{min-width:44px;text-align:center;font-family:var(--display);font-weight:500}
+.scale input:checked + span,.opts input:checked + span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.scale input:focus-visible + span,.opts input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:70px;resize:vertical;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;font-size:.9rem}
+.submit{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 20px;font-weight:700}
+.submit:hover{filter:brightness(1.08)}
+.msg{margin-top:10px;font-size:.86rem;min-height:1.4em;color:var(--good)}
+.msg.err{color:var(--warn)}
+.comments{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.comments li{font-size:.85rem;background:var(--surface-2);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
+.comments li b{font-family:var(--display);margin-right:6px}
+
+footer{padding-block:20px 0;font-size:.82rem;color:var(--ink-2);border-top:1px solid var(--line);margin-top:20px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .hrow{grid-template-columns:78px minmax(0,1fr) 48px}
+  .seg button{padding:8px 12px}
+  .hero-stats .v{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">교환<span> 나침반</span></div>
+    <nav class="nav" aria-label="바로가기">
+      <a href="#explore">학교 탐색</a>
+      <a href="#housing">주거환경</a>
+      <a href="#program">교환·복수학위</a>
+      <a href="#metrics">성과지표·설문</a>
+    </nav>
+  </header>
+
+  <div class="notice"><b>예시안입니다.</b> 학교 이름, 비용, 평점, 방문자 수, 설문 결과는 모두 구조를 보여 주기 위한 가상 데이터입니다. 실제 수학보고서 데이터를 넣으면 같은 화면이 그대로 채워집니다.</div>
+
+  <div class="hero">
+    <div>
+      <h1>먼저 다녀온 선배들의 수학보고서로 고르는 교환 생활</h1>
+      <p class="lead">권역, 주거 형태, 프로그램 유형별로 현지 학교의 분위기와 생활비를 비교하고, 내게 맞는 파견지를 찾아보세요.</p>
+    </div>
+    <div class="hero-stats" id="heroStats" aria-label="수집 현황"></div>
+  </div>
+
+  <section id="explore">
+    <div class="sec-head">
+      <h2>학교 탐색</h2>
+      <p>수학보고서에서 모은 정보를 프로그램 유형, 권역, 주거 형태로 좁혀 볼 수 있습니다.</p>
+    </div>
+
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="ctl-label">프로그램</span>
+        <div class="seg" id="segProgram" role="group" aria-label="프로그램 유형"></div>
+      </div>
+      <div class="ctl-row">
+        <span class="ctl-label">권역</span>
+        <div class="chips" id="chipRegion" role="group" aria-label="권역"></div>
+      </div>
+      <div class="ctl-row">
+        <span class="ctl-label">주거환경</span>
+        <div class="chips" id="chipHousing" role="group" aria-label="주거 형태"></div>
+      </div>
+    </div>
+
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="housing">
+    <div class="sec-head">
+      <h2>주거환경 비교</h2>
+      <p id="housingSub">현재 선택한 프로그램과 권역 기준입니다.</p>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <h3>주거 형태별 평균 월세</h3>
+        <p class="sub">단위: 만원 / 월 (보고서에 해당 형태 응답이 있는 학교만 평균)</p>
+        <div id="rentRows"></div>
+      </div>
+      <div class="panel">
+        <h3>선배들이 실제로 택한 주거 형태</h3>
+        <p class="sub">학교별 비율의 평균, 단위: %</p>
+        <div id="shareRows"></div>
+        <div class="insight" id="housingInsight"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program">
+    <div class="sec-head">
+      <h2>교환학생과 복수학위, 따로 보기</h2>
+      <p>두 프로그램은 기간과 생활 방식이 달라 보고서에서도 고민의 종류가 다릅니다. 위에서 고른 쪽이 강조됩니다.</p>
+    </div>
+    <div class="panel scroll-x">
+      <table>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col" id="thEx">교환학생</th><th scope="col" id="thDu">복수학위</th></tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <div class="sec-head">
+      <h2>성과지표와 피드백 설문</h2>
+      <p>방문 사용자 수와 설문 만족도로 이 사이트가 준비생에게 도움이 되는지 확인합니다.</p>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="cols">
+      <div class="panel">
+        <h3>주간 방문 사용자 수</h3>
+        <p class="sub">주 시작일 기준 최근 8주 (예시 데이터)</p>
+        <div class="weeks" id="weeks"></div>
+
+        <p class="sub-h">만족도 분포</p>
+        <div class="dist" id="dist"></div>
+
+        <p class="sub-h">가장 도움이 된 정보</p>
+        <div class="dist" id="help"></div>
+      </div>
+
+      <div class="panel">
+        <h3>이 사이트, 도움이 됐나요?</h3>
+        <p class="sub">1분이면 끝나요. 응답은 화면의 지표에 바로 반영됩니다.</p>
+        <form id="survey" novalidate>
+          <fieldset>
+            <legend>전체 만족도 (1 낮음 ~ 5 높음)</legend>
+            <div class="scale" id="scale"></div>
+          </fieldset>
+          <fieldset>
+            <legend>가장 도움이 된 정보</legend>
+            <div class="opts" id="opts"></div>
+          </fieldset>
+          <fieldset>
+            <legend><label for="fbComment">추가하고 싶은 정보나 의견 (선택)</label></legend>
+            <textarea id="fbComment" maxlength="120" placeholder="예: 학교 주변 장보기 정보가 있으면 좋겠어요"></textarea>
+          </fieldset>
+          <button type="submit" class="submit">의견 보내기</button>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="sub-h">최근 의견</p>
+        <ul class="comments" id="comments"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    예시안 · 수학보고서 집계 데이터를 바탕으로 한 교환 준비 정보 사이트 구성안입니다. 이 화면의 설문 응답은 열어 둔 동안에만 집계됩니다. 이 사이트는 Google Analytics로 방문 수와 이용 현황을 익명으로 집계합니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var REGION = {asia:'아시아', us:'미국', eu:'유럽'};
+  var HOUSING = {dorm:'기숙사', share:'셰어하우스', studio:'원룸·스튜디오', home:'홈스테이'};
+  var HKEYS = ['dorm','share','studio','home'];
+  var PROGRAM = {exchange:'교환학생', dual:'복수학위'};
+
+  /* 예시 데이터: 실제 수학보고서 집계로 교체 */
+  var DATA = [
+    {id:'tokyo-a',name:'도쿄 A대학',city:'도쿄',country:'일본',region:'asia',program:'exchange',reports:42,rating:4.4,cost:145,duration:'1~2학기',lang:'일본어 · 일부 영어 강의',housing:{dorm:45,share:30,studio:20,home:5},rent:{dorm:38,share:52,studio:68,home:60},tags:['치안 좋음','동아리 활발','교통 편리'],credit:'전공 최대 6학점 인정',tip:'기숙사는 합격 직후 신청이 빠릅니다. 보증금과 첫 달 공과금은 따로 준비해야 합니다.',voices:['학교 안에서 해결되는 일이 많아 적응이 빨랐다','동아리에 들어가면 현지 친구를 빨리 사귄다']},
+    {id:'osaka-b',name:'오사카 B대학',city:'오사카',country:'일본',region:'asia',program:'exchange',reports:28,rating:4.2,cost:128,duration:'1~2학기',lang:'일본어 · 영어 병행',housing:{dorm:30,share:25,studio:40,home:5},rent:{dorm:30,share:45,studio:55},tags:['물가 무난','먹거리 다양','캠퍼스 넓음'],credit:'교양·전공 합산 12학점까지',tip:'원룸은 학교 밖 부동산 계약이 필요해 첫 주에 시간이 꽤 듭니다.',voices:['밥값이 부담스럽지 않아 생활비가 덜 들었다','수업은 조용하고 과제가 꾸준히 나온다']},
+    {id:'sg-c',name:'싱가포르 C대학',city:'싱가포르',country:'싱가포르',region:'asia',program:'exchange',reports:35,rating:4.5,cost:210,duration:'1학기',lang:'영어',housing:{dorm:60,share:25,studio:10,home:5},rent:{dorm:80,share:95,studio:150},tags:['영어 수업','국제적 분위기','학업 강도 높음'],credit:'전공 최대 9학점 인정',tip:'기숙사 경쟁이 치열하니 신청 기간을 놓치면 셰어하우스 비용이 급격히 올라갑니다.',voices:['전 세계 학생이 모여 팀 프로젝트가 많다','집값이 비싸 기숙사 여부가 생활비를 좌우한다']},
+    {id:'taipei-d',name:'타이베이 D대학',city:'타이베이',country:'대만',region:'asia',program:'exchange',reports:31,rating:4.3,cost:105,duration:'1~2학기',lang:'중국어 · 영어 강의 다수',housing:{dorm:40,share:20,studio:35,home:5},rent:{dorm:22,share:35,studio:50,home:40},tags:['물가 저렴','야시장','한국 학생 많음'],credit:'전공 최대 9학점 인정',tip:'지하철역 근처 원룸이 인기라 방 구하기는 도착 전에 연락해 두는 편이 좋습니다.',voices:['생활비가 가장 부담이 적은 편이었다','학교 분위기가 편하고 교수님이 친절하다']},
+    {id:'boston-e',name:'보스턴 E대학',city:'보스턴',country:'미국',region:'us',program:'exchange',reports:24,rating:4.1,cost:330,duration:'1학기',lang:'영어',housing:{dorm:50,share:30,studio:15,home:5},rent:{dorm:170,share:140,studio:230,home:120},tags:['학업 집중','캠퍼스 타운','겨울 추움'],credit:'전공 최대 9학점 인정',tip:'의료보험과 교재비가 월세만큼 큰 부담이라 예산에 미리 넣어 두세요.',voices:['수업 준비량이 많아 도서관에서 보낸 시간이 길었다','겨울 옷값이 생각보다 많이 들었다']},
+    {id:'austin-g',name:'오스틴 G대학',city:'오스틴',country:'미국',region:'us',program:'exchange',reports:17,rating:4.2,cost:260,duration:'1~2학기',lang:'영어',housing:{dorm:30,share:40,studio:25,home:5},rent:{dorm:120,share:95,studio:160,home:90},tags:['자유로운 분위기','스포츠 문화','차량 필요'],credit:'교양·전공 합산 12학점까지',tip:'대중교통이 약해서 캠퍼스 인근 셰어하우스가 사실상 기본 선택입니다.',voices:['학교 행사와 스포츠 응원이 생활의 중심이었다','캠퍼스 밖으로 나갈 땐 차가 없으면 불편하다']},
+    {id:'madrid-h',name:'마드리드 H대학',city:'마드리드',country:'스페인',region:'eu',program:'exchange',reports:38,rating:4.6,cost:185,duration:'1학기',lang:'스페인어 · 영어 강의',housing:{dorm:15,share:60,studio:20,home:5},rent:{dorm:75,share:70,studio:110,home:85},tags:['사람 친화적','유럽 여행 거점','수업 자유로움'],credit:'전공 최대 6학점 인정',tip:'기숙사가 적어 학생 대부분이 셰어하우스를 씁니다. 계약 전에 방을 직접 확인하세요.',voices:['현지 친구를 사귀기 쉬워 만족도가 높았다','수업은 느슨한 대신 시험에 몰아서 공부한다']},
+    {id:'paris-i',name:'파리 I대학',city:'파리',country:'프랑스',region:'eu',program:'exchange',reports:22,rating:4.0,cost:240,duration:'1학기',lang:'프랑스어 · 영어 병행',housing:{dorm:25,share:40,studio:30,home:5},rent:{dorm:90,share:95,studio:140,home:100},tags:['문화 인프라','행정 복잡','집값 높음'],credit:'전공 최대 6학점 인정',tip:'체류 관련 서류와 은행 계좌 절차가 길어서 도착 후 한 달은 여유를 두세요.',voices:['행정 처리에 시간이 오래 걸려 답답했다','박물관과 공연을 학생 할인으로 자주 갔다']},
+    {id:'berlin-j',name:'베를린 J대학',city:'베를린',country:'독일',region:'eu',program:'exchange',reports:29,rating:4.3,cost:195,duration:'1~2학기',lang:'독일어 · 영어 강의',housing:{dorm:20,share:45,studio:30,home:5},rent:{dorm:60,share:65,studio:100},tags:['다양한 커뮤니티','자전거 도시','주거난'],credit:'교양·전공 합산 12학점까지',tip:'방 구하기가 어렵기로 유명해서 임시 숙소를 먼저 잡고 현지에서 찾는 경우가 많았습니다.',voices:['집 구하는 데 가장 많은 에너지를 썼다','학교 밖 활동과 친구 모임이 풍부했다']},
+    {id:'hk-l',name:'홍콩 L대학',city:'홍콩',country:'홍콩',region:'asia',program:'dual',reports:12,rating:4.2,cost:250,duration:'약 2년 (2+2)',lang:'영어',housing:{dorm:55,share:20,studio:25,home:0},rent:{dorm:95,share:110,studio:170},tags:['금융·경영 강점','학업 강도 높음','좁은 주거'],credit:'양교 필수 이수 요건 충족 필요',tip:'학년이 올라가면 기숙사 우선권이 줄어서 2년차 주거를 미리 계획해야 합니다.',voices:['1년차는 기숙사, 2년차는 셰어로 옮긴 경우가 많다','학위 요건 확인에 시간을 많이 썼다']},
+    {id:'shanghai-m',name:'상하이 M대학',city:'상하이',country:'중국',region:'asia',program:'dual',reports:14,rating:4.0,cost:120,duration:'약 2년 (2+2)',lang:'중국어 · 영어 병행',housing:{dorm:50,share:15,studio:35,home:0},rent:{dorm:30,share:42,studio:65},tags:['물가 낮음','어학 향상','비자 절차'],credit:'현지 전공 필수 과목 지정',tip:'장기 체류 비자 갱신 일정을 학기 시작 전에 학교 담당 부서와 확인하세요.',voices:['중국어 실력이 가장 빨리 늘었다','비자 서류 준비가 학기마다 반복된다']},
+    {id:'chicago-n',name:'시카고 N대학',city:'시카고',country:'미국',region:'us',program:'dual',reports:9,rating:4.1,cost:340,duration:'약 2년 (2+2)',lang:'영어',housing:{dorm:25,share:35,studio:40,home:0},rent:{dorm:150,share:120,studio:200},tags:['학비 부담','연구 중심','겨울 혹독'],credit:'학위 요건에 맞춘 이수 계획 필수',tip:'2년 계약이 가능한 원룸을 구하면 월세 협상이 쉬워지지만, 보증금이 커집니다.',voices:['학비와 생활비를 합치면 부담이 컸다','교수님과의 면담 문화가 학업에 도움이 됐다']},
+    {id:'lyon-p',name:'리옹 P대학',city:'리옹',country:'프랑스',region:'eu',program:'dual',reports:10,rating:4.3,cost:215,duration:'약 2년 (2+2)',lang:'프랑스어 · 영어 병행',housing:{dorm:20,share:30,studio:50,home:0},rent:{dorm:50,share:60,studio:85},tags:['학비 저렴','생활 안정','프랑스어 필수'],credit:'양교 협의 커리큘럼 이수',tip:'복수학위 과정은 현지 학생과 같은 반에서 수업해 프랑스어 준비가 중요합니다.',voices:['현지 학생들과 같은 수업이라 처음엔 따라가기 벅찼다','2년이라 도시에 정이 들고 생활이 안정됐다']},
+    {id:'mannheim-q',name:'만하임 Q대학',city:'만하임',country:'독일',region:'eu',program:'dual',reports:8,rating:4.4,cost:190,duration:'약 2년 (2+2)',lang:'독일어 · 영어 강의',housing:{dorm:30,share:25,studio:45,home:0},rent:{dorm:45,share:55,studio:80},tags:['경영 강점','소도시','주거 여유'],credit:'학위 요건 학점 사전 승인 필요',tip:'소도시라 방 구하기가 수월하지만, 대학 안내 메일을 일찍 확인해야 기숙사에 들어갑니다.',voices:['소도시라 조용하고 공부에 집중하기 좋았다','독일어 수업은 한 학기쯤 지나야 편해졌다']}
+  ];
+
+  var COMPARE = [
+    ['파견 기간','1~2학기 (약 4~10개월)','약 2년 (예: 2+2 과정)'],
+    ['취득 학위','본교 학위 (현지 학위 없음)','본교와 현지 대학 학위 2개'],
+    ['등록금','본교에 내는 경우가 많음','학교마다 현지 납부·감면 조건이 다름'],
+    ['학점 인정','인정 상한이 있고 사전 승인 필요','양교 필수 이수 요건을 모두 채워야 함'],
+    ['주로 쓰는 주거','기숙사·셰어하우스 (단기)','원룸·스튜디오 (장기 계약) 비중이 높음'],
+    ['보고서에 자주 나온 고민','수강신청, 단기 숙소 구하기','졸업 요건, 비자 갱신, 2년치 생활비']
+  ];
+
+  var state = {program:'exchange', region:'all', housing:'all'};
+
+  var $ = function(id){ return document.getElementById(id); };
+  function sum(a){ return a.reduce(function(x,y){return x+y;},0); }
+  function avg(a){ return a.length ? sum(a)/a.length : 0; }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  function base(){
+    return DATA.filter(function(u){ return u.program===state.program && (state.region==='all' || u.region===state.region); });
+  }
+  function list(){
+    return base().filter(function(u){ return state.housing==='all' || u.housing[state.housing]>=15; });
+  }
+
+  /* hero */
+  function renderHero(){
+    var total = sum(DATA.map(function(u){return u.reports;}));
+    var w = sum(DATA.map(function(u){return u.rating*u.reports;}))/total;
+    var items = [[total,'수집된 보고서'],[DATA.length,'파트너 대학'],[w.toFixed(1),'평균 평점']];
+    $('heroStats').innerHTML = items.map(function(i){
+      return '<div class="stat"><div class="v num">'+i[0]+'</div><div class="l">'+i[1]+'</div></div>';
+    }).join('');
+  }
+
+  /* controls */
+  function renderControls(){
+    var seg = $('segProgram'); seg.innerHTML='';
+    Object.keys(PROGRAM).forEach(function(k){
+      var n = DATA.filter(function(u){return u.program===k;}).length;
+      var b = el('button',null,PROGRAM[k]); b.type='button';
+      var s = el('small',null,n+'개교'); b.appendChild(s);
+      b.setAttribute('aria-pressed', state.program===k);
+      b.onclick=function(){ state.program=k; renderAll(); };
+      seg.appendChild(b);
+    });
+    var cr = $('chipRegion'); cr.innerHTML='';
+    [['all','전체']].concat(Object.keys(REGION).map(function(k){return [k,REGION[k]];})).forEach(function(p){
+      var b = el('button','chip',p[1]); b.type='button';
+      b.setAttribute('aria-pressed', state.region===p[0]);
+      b.onclick=function(){ state.region=p[0]; renderAll(); };
+      cr.appendChild(b);
+    });
+    var ch = $('chipHousing'); ch.innerHTML='';
+    [['all','전체']].concat(HKEYS.map(function(k){return [k,HOUSING[k]];})).forEach(function(p){
+      var b = el('button','chip',p[1]); b.type='button';
+      b.setAttribute('aria-pressed', state.housing===p[0]);
+      b.onclick=function(){ state.housing=p[0]; renderAll(); };
+      ch.appendChild(b);
+    });
+  }
+
+  /* cards */
+  var HCOL = {dorm:'var(--h1)',share:'var(--h2)',studio:'var(--h3)',home:'var(--h4)'};
+  function card(u){
+    var c = el('article','card');
+    c.style.setProperty('--rc','var(--'+u.region+')');
+    var bars = HKEYS.filter(function(k){return u.housing[k]>0;}).map(function(k){
+      return '<span style="width:'+u.housing[k]+'%;background:'+HCOL[k]+'" title="'+HOUSING[k]+' '+u.housing[k]+'%"></span>';
+    }).join('');
+    var legend = HKEYS.filter(function(k){return u.housing[k]>0;}).map(function(k){
+      return '<em><i style="background:'+HCOL[k]+'"></i>'+HOUSING[k]+' '+u.housing[k]+'%</em>';
+    }).join('');
+    var rents = HKEYS.filter(function(k){return u.rent[k]!=null;}).map(function(k){
+      return '<span>'+HOUSING[k]+'<b>'+u.rent[k]+'만원</b></span>';
+    }).join('');
+    c.innerHTML =
+      '<div class="card-top"><span class="pill"><i></i>'+REGION[u.region]+' · '+PROGRAM[u.program]+'</span>'+
+      '<span class="rating">★ <b>'+u.rating.toFixed(1)+'</b> · 보고서 '+u.reports+'건</span></div>'+
+      '<h3>'+u.name+'</h3><p class="place">'+u.city+', '+u.country+'</p>'+
+      '<dl class="facts">'+
+        '<div><dt>월 생활비 평균</dt><dd class="big">'+u.cost+'<small>만원</small></dd></div>'+
+        '<div><dt>기간</dt><dd>'+u.duration+'</dd></div>'+
+        '<div style="grid-column:1/-1"><dt>수업 언어</dt><dd>'+u.lang+'</dd></div>'+
+      '</dl>'+
+      '<div><div class="hbar" role="img" aria-label="주거 형태 비율">'+bars+'</div><div class="hlegend">'+legend+'</div></div>'+
+      '<div class="tags">'+u.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div>'+
+      '<details><summary>보고서 요약 보기</summary><div class="detail-body">'+
+        '<div><h4>학교 분위기, 선배들의 말</h4><ul>'+u.voices.map(function(v){return '<li>'+v+'</li>';}).join('')+'</ul></div>'+
+        '<div><h4>주거 팁</h4><p>'+u.tip+'</p></div>'+
+        '<div><h4>학점 인정</h4><p>'+u.credit+'</p></div>'+
+        '<div><h4>주거 형태별 월세</h4><div class="rent-list">'+rents+'</div></div>'+
+      '</div></details>';
+    return c;
+  }
+  function renderCards(){
+    var L = list(), box = $('cards'); box.innerHTML='';
+    var parts = [PROGRAM[state.program]];
+    parts.push(state.region==='all' ? '전체 권역' : REGION[state.region]);
+    if(state.housing!=='all') parts.push(HOUSING[state.housing]+' 비율 15% 이상');
+    $('resultLine').innerHTML = parts.join(' · ') + ' — <b>'+L.length+'개교</b>';
+    if(!L.length){
+      var e = el('div','empty','조건에 맞는 학교가 아직 없어요. 권역이나 주거 형태를 다른 값으로 바꿔 보세요.');
+      box.appendChild(e); return;
+    }
+    L.sort(function(a,b){return b.rating-a.rating;}).forEach(function(u){ box.appendChild(card(u)); });
+  }
+
+  /* housing */
+  function renderHousing(){
+    var B = base();
+    var scope = PROGRAM[state.program]+' · '+(state.region==='all'?'전체 권역':REGION[state.region]);
+    $('housingSub').textContent = '현재 선택: '+scope+' ('+B.length+'개교)';
+    var rents = {}, shares = {};
+    HKEYS.forEach(function(k){
+      var vals = B.filter(function(u){return u.rent[k]!=null;}).map(function(u){return u.rent[k];});
+      rents[k] = vals.length ? Math.round(avg(vals)) : null;
+      shares[k] = B.length ? Math.round(avg(B.map(function(u){return u.housing[k];}))) : 0;
+    });
+    var maxRent = Math.max.apply(null, HKEYS.map(function(k){return rents[k]||0;})) || 1;
+    $('rentRows').innerHTML = HKEYS.map(function(k){
+      var v = rents[k];
+      return '<div class="hrow"><span class="nm">'+HOUSING[k]+'</span><div class="track"><span style="width:'+(v?v/maxRent*100:0)+'%"></span></div><span class="val">'+(v!=null?v:'-')+'</span></div>';
+    }).join('');
+    $('shareRows').innerHTML = HKEYS.map(function(k){
+      return '<div class="hrow share"><span class="nm">'+HOUSING[k]+'</span><div class="track"><span style="width:'+shares[k]+'%"></span></div><span class="val">'+shares[k]+'%</span></div>';
+    }).join('');
+    var have = HKEYS.filter(function(k){return rents[k]!=null;});
+    var ins = $('housingInsight');
+    if(!have.length){ ins.textContent='선택한 조건에 맞는 데이터가 없습니다.'; return; }
+    var cheap = have.slice().sort(function(a,b){return rents[a]-rents[b];})[0];
+    var top = HKEYS.slice().sort(function(a,b){return shares[b]-shares[a];})[0];
+    ins.textContent = '평균 월세가 가장 낮은 형태는 '+HOUSING[cheap]+'('+rents[cheap]+'만원)이고, 선배들이 가장 많이 택한 형태는 '+HOUSING[top]+'('+shares[top]+'%)입니다.';
+  }
+
+  /* program compare */
+  function renderCompare(){
+    $('compareBody').innerHTML = COMPARE.map(function(r){
+      var exOn = state.program==='exchange' ? ' class="on"' : '';
+      var duOn = state.program==='dual' ? ' class="on"' : '';
+      return '<tr><th scope="row">'+r[0]+'</th><td'+exOn+'>'+r[1]+'</td><td'+duOn+'>'+r[2]+'</td></tr>';
+    }).join('');
+    $('thEx').className = state.program==='exchange' ? 'on' : '';
+    $('thDu').className = state.program==='dual' ? 'on' : '';
+  }
+
+  /* metrics */
+  var WEEKS = [['10/12',310],['10/19',380],['10/26',450],['11/2',420],['11/9',560],['11/16',640],['11/23',610],['11/30',720]];
+  var VISIT_GOAL = 3000, SAT_GOAL = 4.0;
+  var S = {
+    dist:[1,3,9,31,36],
+    help:[['주거환경',29],['생활비',21],['학교 분위기',18],['학점 인정',12]],
+    comments:[[5,'주거 형태별 월세 비교가 방 구할 때 도움이 됐어요'],[4,'교환과 복수학위가 따로 나뉘어 있어 보기 편했어요'],[4,'학교별 식비 정보가 더 있으면 좋겠어요']]
+  };
+  function renderMetrics(){
+    var n = sum(S.dist), mean = sum(S.dist.map(function(c,i){return c*(i+1);}))/n;
+    var month = sum(WEEKS.slice(-4).map(function(w){return w[1];}));
+    var pct = Math.min(100, Math.round(month/VISIT_GOAL*100));
+    var satPct = Math.min(100, Math.round(mean/5*100));
+    $('kpis').innerHTML =
+      '<div class="kpi"><div class="l">11월 방문 사용자 수 (예시)</div><div class="v">'+month.toLocaleString('ko-KR')+'<small>명</small></div><div class="meter" role="img" aria-label="목표 달성률 '+pct+'%"><span style="width:'+pct+'%"></span></div><div class="t">월 목표 '+VISIT_GOAL.toLocaleString('ko-KR')+'명 중 '+pct+'%</div></div>'+
+      '<div class="kpi"><div class="l">설문 평균 만족도</div><div class="v">'+mean.toFixed(2)+'<small>/ 5</small></div><div class="meter" role="img" aria-label="만족도 '+mean.toFixed(1)+'점"><span style="width:'+satPct+'%"></span></div><div class="t">목표 '+SAT_GOAL.toFixed(1)+'점 이상 · '+(mean>=SAT_GOAL?'달성':'미달')+'</div></div>'+
+      '<div class="kpi"><div class="l">설문 응답 수</div><div class="v">'+n+'<small>건</small></div><div class="t">방문자 대비 응답률 '+(n/month*100).toFixed(1)+'%</div></div>';
+
+    var maxW = Math.max.apply(null, WEEKS.map(function(w){return w[1];}));
+    $('weeks').innerHTML = WEEKS.map(function(w){
+      return '<div><span class="num" style="font-size:.72rem">'+w[1]+'</span><span class="bar" style="height:'+Math.round(w[1]/maxW*84)+'px" title="'+w[0]+' 주 '+w[1]+'명"></span><small>'+w[0]+'</small></div>';
+    }).join('');
+
+    $('dist').innerHTML = [5,4,3,2,1].map(function(s){
+      var c = S.dist[s-1];
+      return '<div class="drow"><span>'+s+'점</span><div class="track"><span style="width:'+(c/n*100)+'%"></span></div><span class="val">'+c+'</span></div>';
+    }).join('');
+
+    var hn = sum(S.help.map(function(h){return h[1];}));
+    $('help').innerHTML = S.help.map(function(h){
+      return '<div class="drow" style="grid-template-columns:78px minmax(0,1fr) 40px"><span>'+h[0]+'</span><div class="track"><span style="width:'+(h[1]/hn*100)+'%;background:var(--h2)"></span></div><span class="val">'+h[1]+'</span></div>';
+    }).join('');
+
+    var ul = $('comments'); ul.innerHTML='';
+    S.comments.slice(0,4).forEach(function(c){
+      var li = el('li'); var b = el('b',null,'★'+c[0]); li.appendChild(b); li.appendChild(document.createTextNode(c[1])); ul.appendChild(li);
+    });
+  }
+
+  /* survey form */
+  function buildSurvey(){
+    var sc = $('scale');
+    for(var i=1;i<=5;i++){
+      var l = el('label'); var inp = document.createElement('input');
+      inp.type='radio'; inp.name='rating'; inp.value=i; inp.id='rate'+i;
+      l.appendChild(inp); l.appendChild(el('span',null,String(i))); sc.appendChild(l);
+    }
+    var op = $('opts');
+    S.help.forEach(function(h,i){
+      var l = el('label'); var inp = document.createElement('input');
+      inp.type='radio'; inp.name='helpful'; inp.value=i; inp.id='help'+i;
+      l.appendChild(inp); l.appendChild(el('span',null,h[0])); op.appendChild(l);
+    });
+    $('survey').addEventListener('submit', function(e){
+      e.preventDefault();
+      var r = document.querySelector('input[name="rating"]:checked');
+      var h = document.querySelector('input[name="helpful"]:checked');
+      var m = $('msg');
+      if(!r || !h){ m.className='msg err'; m.textContent='만족도와 가장 도움이 된 정보를 각각 하나씩 골라 주세요.'; return; }
+      var rv = parseInt(r.value,10);
+      S.dist[rv-1]++; S.help[parseInt(h.value,10)][1]++;
+      var txt = $('fbComment').value.trim();
+      if(txt) S.comments.unshift([rv, txt]);
+      WEEKS[WEEKS.length-1][1]++;
+      e.target.reset();
+      m.className='msg'; m.textContent='의견이 반영됐어요. 지표가 방금 갱신됐습니다. 고맙습니다!';
+      renderMetrics();
+    });
+  }
+
+  function renderAll(){
+    renderControls(); renderCards(); renderHousing(); renderCompare();
+  }
+  renderHero(); buildSurvey(); renderAll(); renderMetrics();
+})();
+</script>
+
+</body>
+</html>
